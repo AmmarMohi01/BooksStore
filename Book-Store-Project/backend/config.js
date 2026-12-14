@@ -1,3 +1,3 @@
-export const PORT = 5555;
-
-export const mongoDBURL ='mongodb+srv://root:root123@cluster0.jzls3.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
+export const PORT = Number(process.env.PORT || 5555);
+export const mongoDBURL = process.env.MONGO_URI;
+if (!mongoDBURL) throw new Error('Set MONGO_URI before starting the server.');
